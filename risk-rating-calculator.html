@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Risk Rating Calculator | ComplianceDesk</title><meta name="description" content="Score a customer across country, product, channel, industry, PEP and ownership factors.">
+<link rel="stylesheet" href="../style.css">
+<!-- ADSENSE: paste the AdSense code snippet here once your domain is approved -->
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="../index.html">Compliance<span>Desk</span></a><nav class="main"><a href="../index.html" class="">Home</a><a href="../tools/index.html" class="on">Tools</a><a href="../guides/index.html" class="">Guides</a><a href="../about.html" class="">About</a><a href="../contact.html" class="">Contact</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Tools</a></div><h1 class="pt">Customer Risk Rating Calculator</h1><p class="lead">Score a customer across country, product, channel, industry, PEP and ownership factors.</p><div class="note"><b>Educational information only.</b> This is general guidance, not legal advice. Always follow your own organisation's policy and the law in your country.</div>
+<div class="box"><div class="two" id="f"></div>
+<div class="result" id="res"></div></div>
+<p style="font-size:14px;color:#5b6b7a">Illustrative scoring only. Your firm's own risk methodology and country list always take priority.</p>
+<script>
+var F=[
+["Customer type",[["Individual, resident",0],["Simple company",1],["Complex structure, trust or foundation",3],["Listed or regulated company",0]]],
+["Country of customer",[["Low-risk country",0],["Medium-risk country",2],["High-risk country",4]]],
+["Country of payments or activity",[["Low-risk",0],["Medium-risk",1],["High-risk",3]]],
+["Product or service",[["Basic account",0],["International payments",1],["Trade finance",2],["Private banking or correspondent services",3]]],
+["How the customer was onboarded",[["Face to face",0],["Non face to face",1],["Through an intermediary",2]]],
+["Industry",[["Low-risk industry",0],["Cash-intensive",2],["Crypto, money services, gambling, precious metals or arms",4]]],
+["PEP status",[["Not a PEP",0],["Family member or close associate",3],["PEP",4]]],
+["Adverse media",[["None found",0],["Minor or unconfirmed",1],["Confirmed and serious",4]]],
+["Ownership layers",[["Direct (1 layer)",0],["2 layers",1],["3 or more layers",3],["Bearer shares",4]]]];
+var f=document.getElementById('f');
+F.forEach(function(x,i){var s='<div><label class="f">'+x[0]+'</label><select id="s'+i+'" onchange="calc()">';x[1].forEach(function(o,j){s+='<option value="'+j+'">'+o[0]+'</option>'});f.innerHTML+=s+'</select></div>'});
+function calc(){var t=0,auto=[];F.forEach(function(x,i){var j=+document.getElementById('s'+i).value;t+=x[1][j][1];
+ if(i==1&&j==2)auto.push('High-risk country of customer');if(i==6&&j>0)auto.push('PEP link');if(i==7&&j==2)auto.push('Confirmed serious adverse media');if(i==8&&j==3)auto.push('Bearer shares');if(i==5&&j==2)auto.push('High-risk industry')});
+ var b=t>=15?'High':t>=7?'Medium':'Low';if(auto.length)b='High';
+ var c=b=='High'?'p-high':b=='Medium'?'p-med':'p-low';
+ var h='<div>Score <b>'+t+'</b> out of 31 &nbsp; <span class="pill '+c+'">'+b+' risk</span></div>';
+ if(auto.length)h+='<p><b>Automatic High triggers:</b> '+auto.join(', ')+'</p>';
+ if(b=='High')h+='<p>Enhanced due diligence and senior approval are normally needed. Review at least every 12 months.</p>';
+ else if(b=='Medium')h+='<p>Standard due diligence. Review about every 2 to 3 years.</p>';
+ else h+='<p>Low risk. Simplified measures may apply if your policy allows. Review about every 3 to 5 years.</p>';
+ document.getElementById('res').innerHTML=h}
+calc();
+</script><div class="ad"></div><p><a href="../guides/index.html">Read the guides &rarr;</a></p></div></main>
+<footer class="site"><div class="wrap"><div class="row"><div><b style="color:#fff">ComplianceDesk</b><br>Free AML, KYC and sanctions compliance resources.<br>Educational information only, not legal advice.</div>
+<div><a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms &amp; disclaimer</a> &middot; <a href="../contact.html">Contact</a><br>&copy; 2026 ComplianceDesk</div></div></div></footer>
+</body></html>

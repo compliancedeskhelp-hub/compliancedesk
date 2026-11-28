@@ -1,0 +1,2 @@
+# Paste your AdMob app-ads.txt line here once you have it, for example:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
