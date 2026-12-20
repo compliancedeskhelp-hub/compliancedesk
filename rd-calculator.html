@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recurring Deposit (RD) Calculator | ComplianceDesk</title><meta name="description" content="Free RD calculator. Find the maturity amount of a recurring deposit with monthly instalments and quarterly compounding.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4524529556886772" crossorigin="anonymous"></script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">Compliance<span>Desk</span></a><nav class="main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="finance-tools.html" class="on">Finance tools</a><a href="guides.html">Guides</a><a href="entiq.html">EntiQ software</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="finance-tools.html">Finance tools</a></div><h1 class="pt">Recurring Deposit (RD) Calculator</h1><p class="lead">Find what a monthly recurring deposit will be worth at maturity.</p>
+<div class="note"><b>Educational use only.</b> Results are estimates based on the numbers you enter. They are not financial advice. Real products may charge fees, taxes or use different rules, so check with your bank or adviser before deciding.</div>
+<div class="box"><div class="two"><div><label class="f" for="p">Monthly deposit</label><input type="number" id="p" value="5000" step="any" oninput="calc()"></div><div><label class="f" for="r">Interest rate (% per year)</label><input type="number" id="r" value="6.5" step="any" oninput="calc()"></div><div><label class="f" for="y">Term (years)</label><input type="number" id="y" value="5" step="any" oninput="calc()"></div></div><div class="result" id="res">Enter your numbers above.</div></div>
+<script>
+function fmt(n){return isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:2}):'-'}
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){var m=v('p'),r=v('r')/100,N=v('y')*12,A=0;for(var k=1;k<=N;k++){A+=m*Math.pow(1+r/4,4*(N-k+1)/12)}var inv=m*N;
+document.getElementById('res').innerHTML='<b>Maturity amount: '+fmt(Math.round(A))+'</b><br>Total deposited: '+fmt(Math.round(inv))+'<br>Interest earned: '+fmt(Math.round(A-inv))}calc();
+</script><div class="ad"></div>
+<article><h2>What is a recurring deposit?</h2><p>A recurring deposit (RD) lets you save a fixed amount every month for a set period and earn a fixed interest rate, like a fixed deposit built in small steps. It suits people who do not have a large sum but want a safe and disciplined way to save.</p>
+<h2>How the calculation works</h2><p>Each monthly instalment earns interest from the month it is paid until maturity, compounded quarterly. The first instalment earns the longest, the last one the shortest. The calculator adds up each instalment's growth to give the maturity amount. Banks may round slightly differently, so your bank's figure can differ by a small amount.</p>
+<h2>Example</h2><p>Depositing 5,000 a month for 5 years at 6.5% gives total deposits of 3,00,000 and a maturity amount of roughly 3,55,000.</p>
+<h2>RD or SIP?</h2><p>An RD has a guaranteed rate and very low risk but usually lower long-term returns. A SIP in market-linked funds has no guarantee but has historically offered higher returns over long periods. Many savers use an RD for short goals (under three years) and a SIP for long goals. Compare using our <a href="sip-calculator.html">SIP calculator</a>.</p>
+<h2>Tips</h2><ul><li>Pay on time. Missed instalments can bring a penalty.</li><li>Match the term to your goal, such as a holiday, fees or an emergency fund.</li><li>Check whether the interest is taxable in your country.</li></ul>
+<h2>Frequently asked questions</h2><h3>Can I close an RD early?</h3><p>Usually yes, but at a lower rate and sometimes with a fee.</p><h3>Is the rate fixed?</h3><p>The rate that applies when you open the RD normally stays fixed for the whole term.</p><h2>Related tools</h2><ul><li><a href="fd-calculator.html">Fixed Deposit (FD) Calculator</a></li><li><a href="sip-calculator.html">SIP Calculator</a></li><li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li></ul></article></div></main>
+<footer class="site"><div class="wrap"><div class="row"><div><b style="color:#fff">ComplianceDesk</b><br>Free compliance and finance resources.<br>Educational information only, not financial or legal advice.</div>
+<div><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms &amp; disclaimer</a> &middot; <a href="contact.html">Contact</a><br>&copy; 2026 ComplianceDesk</div></div></div></footer>
+</body></html>

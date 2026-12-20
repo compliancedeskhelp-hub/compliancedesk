@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Calculator: Add or Remove GST | ComplianceDesk</title><meta name="description" content="Free GST and VAT calculator. Add tax to a price or work out the tax inside a price, with CGST and SGST split.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4524529556886772" crossorigin="anonymous"></script>
+</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">Compliance<span>Desk</span></a><nav class="main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="finance-tools.html" class="on">Finance tools</a><a href="guides.html">Guides</a><a href="entiq.html">EntiQ software</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="finance-tools.html">Finance tools</a></div><h1 class="pt">GST Calculator</h1><p class="lead">Add GST to a price, or find the GST already included in a price. Works for any VAT or sales tax rate too.</p>
+<div class="note"><b>Educational use only.</b> Results are estimates based on the numbers you enter. They are not financial advice. Real products may charge fees, taxes or use different rules, so check with your bank or adviser before deciding.</div>
+<div class="box"><div class="two"><div><label class="f" for="a">Amount</label><input type="number" id="a" value="10000" step="any" oninput="calc()"></div><div><label class="f" for="g">Tax rate</label><select id="g" onchange="calc()"><option>0</option><option>3</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div><div><label class="f" for="m">What do you want?</label><select id="m" onchange="calc()"><option value="add">Add tax to this amount</option><option value="rem">Remove tax from this amount</option></select></div></div><div class="result" id="res">Enter your numbers above.</div></div>
+<script>
+function fmt(n){return isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:2}):'-'}
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){var a=v('a'),g=+document.getElementById('g').value/100,m=document.getElementById('m').value,net,tax,tot;if(m=='add'){net=a;tax=a*g;tot=a+tax}else{tot=a;net=a/(1+g);tax=a-net}
+document.getElementById('res').innerHTML='<b>Price without tax: '+fmt(net)+'</b><br>Tax: '+fmt(tax)+' (CGST '+fmt(tax/2)+' + SGST '+fmt(tax/2)+')<br>Price with tax: '+fmt(tot)}calc();
+</script><div class="ad"></div>
+<article><h2>What is GST?</h2><p>Goods and Services Tax (GST) is an indirect tax charged on the supply of goods and services. Businesses collect it from customers and pass it to the government, after subtracting the GST they paid on their own purchases. Many countries use a similar tax called VAT or sales tax. The calculator works with any percentage you choose.</p>
+<h2>Adding GST to a price</h2><p>Tax = price x rate / 100. Total = price + tax. For example, a service priced at 10,000 with 18% GST has tax of 1,800 and a total of 11,800.</p>
+<h2>Removing GST from a price</h2><p>When the price already includes tax, divide it by (1 + rate/100) to get the base price. If the total is 11,800 and the rate is 18%, the base is 11,800 / 1.18 = 10,000 and the tax is 1,800. A common mistake is to subtract 18% from 11,800, which gives the wrong answer.</p>
+<h2>CGST, SGST and IGST</h2><p>In India, a sale within one state is split equally between central tax (CGST) and state tax (SGST). A sale between states is charged as integrated tax (IGST), which equals the full rate. The calculator shows the equal split for same-state sales.</p>
+<h2>Common slabs</h2><p>India has used slabs such as 0%, 5%, 12%, 18% and 28%, though the rates on specific goods and services change over time. Always check the current rate for your product on the official GST portal or with your accountant.</p>
+<h2>Frequently asked questions</h2><h3>Can I claim GST back?</h3><p>Registered businesses can often claim input tax credit on business purchases. Consumers generally cannot.</p><h3>Does this work for VAT?</h3><p>Yes. Pick the rate or use the nearest one and the maths is the same.</p><h2>Related tools</h2><ul><li><a href="emi-calculator.html">EMI Calculator</a></li><li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="cagr-calculator.html">CAGR Calculator</a></li></ul></article></div></main>
+<footer class="site"><div class="wrap"><div class="row"><div><b style="color:#fff">ComplianceDesk</b><br>Free compliance and finance resources.<br>Educational information only, not financial or legal advice.</div>
+<div><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms &amp; disclaimer</a> &middot; <a href="contact.html">Contact</a><br>&copy; 2026 ComplianceDesk</div></div></div></footer>
+</body></html>
